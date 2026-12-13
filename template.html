@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа № 9, 251-361</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <img class="logo" src="logo.png" alt="Московский Политех">
+    <div><h1>Лабораторная работа № 9</h1><p>251-361</p></div>
+</header>
+<main>
+    <h2>Табулирование функции</h2>
+    <h3 class="section-heading">Кусочная функция</h3>
+    <div class="formula" aria-label="Кусочная функция">
+        <span>f(x) =</span><span class="brace" aria-hidden="true">{</span>
+        <div class="cases">
+            <span>3x + 9,</span><span>x ≤ 10</span>
+            <span class="fraction"><span>x + 3</span><span>x<sup>2</sup> − 121</span></span><span>10 &lt; x &lt; 20</span>
+            <span>4x<sup>2</sup>,</span><span>x ≥ 20</span>
+        </div>
+    </div>
+    <form method="get" action="index.php">
+        <h3 class="section-heading">Параметры вычислений</h3>
+        <p class="hint">Передвигайте ползунки, затем нажмите «Вычислить».</p>
+        <div class="settings">
+                            <div class="setting">
+                    <label for="start">Начальное значение x: <output id="start-value" for="start">-10</output></label>
+                    <input type="range" id="start" name="start" min="-100" max="100" step="0.1" value="-10">
+                </div>
+                            <div class="setting">
+                    <label for="count">Количество вычислений: <output id="count-value" for="count">40</output></label>
+                    <input type="range" id="count" name="count" min="1" max="1000" step="1" value="40">
+                </div>
+                            <div class="setting">
+                    <label for="step">Шаг: <output id="step-value" for="step">1</output></label>
+                    <input type="range" id="step" name="step" min="0.1" max="10" step="0.1" value="1">
+                </div>
+                            <div class="setting">
+                    <label for="min">Минимальное значение: <output id="min-value" for="min">-10000</output></label>
+                    <input type="range" id="min" name="min" min="-10000" max="10000" step="1" value="-10000">
+                </div>
+                            <div class="setting">
+                    <label for="max">Максимальное значение: <output id="max-value" for="max">10000</output></label>
+                    <input type="range" id="max" name="max" min="-10000" max="10000" step="1" value="10000">
+                </div>
+                        <div class="setting"><label for="type">Тип вёрстки</label><select name="type" id="type">
+                                    <option value="A" >A — Текст</option>
+                                    <option value="B" >B — Маркированный список</option>
+                                    <option value="C" >C — Нумерованный список</option>
+                                    <option value="D" selected>D — Таблица</option>
+                                    <option value="E" >E — Блоки</option>
+                            </select></div>
+            <div class="setting"><label for="cycle">Тип цикла</label><select name="cycle" id="cycle">
+                                    <option value="for" selected>for — со счётчиком</option>
+                                    <option value="while" >while — с предусловием</option>
+                                    <option value="do" >do while — с постусловием</option>
+                            </select></div>
+        </div>
+        <button type="submit">Вычислить</button>
+        <a class="reset" href="index.php">Сбросить</a>
+    </form>
+</main>
+<footer>Тип вёрстки: D — Таблица</footer>
+<script>
+    document.querySelectorAll('input[type="range"]').forEach(function (slider) {
+        slider.addEventListener('input', function () {
+            document.getElementById(slider.id + '-value').value = slider.value;
+        });
+    });
+</script>
+</body>
+</html>
